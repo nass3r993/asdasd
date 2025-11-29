@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Create Task - Task Manager{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1><i class="fas fa-plus-circle"></i> Create New Task</h1>
+    </div>
+    
+    <div class="card" style="max-width: 700px; margin: 2rem auto;">
+        <form id="createTaskForm">
+            <div class="form-group">
+                <label for="taskTitle">Task Title <span style="color: var(--danger-color);">*</span></label>
+                <input type="text" id="taskTitle" name="title" required placeholder="Enter task title">
+            </div>
+            
+            <div class="form-group">
+                <label for="taskDescription">Description</label>
+                <textarea id="taskDescription" name="description" rows="5" placeholder="Enter task description (optional)"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="taskStatus">Status</label>
+                <select id="taskStatus" name="status">
+                    <option value="pending">Pending</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Create Task</button>
+                <a href="/dashboard" class="btn btn-secondary"><i class="fas fa-times"></i> Cancel</a>
+            </div>
+        </form>
+        
+        <div id="message" class="message" style="display: none; margin-top: 1rem;"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function getAuthToken() {
+        return localStorage.getItem('token') || '';
+    }
+    
+    function getAuthHeaders() {
+        return {
+            'Authorization': `Bearer ${getAuthToken()}`,
+            'Content-Type': 'application/json'
+        };
+    }
+    
+    document.getElementById('createTaskForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const title = document.getElementById('taskTitle').value;
+        const description = document.getElementById('taskDescription').value;
+        const status = document.getElementById('taskStatus').value;
+        
+        const messageDiv = document.getElementById('message');
+        messageDiv.style.display = 'none';
+        
+        try {
+            const response = await fetch('/api/tasks', {
+                method: 'POST',
+                headers: getAuthHeaders(),
+                body: JSON.stringify({ title, description, status })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                messageDiv.className = 'message success';
+                messageDiv.textContent = 'Task created successfully! Redirecting to dashboard...';
+                messageDiv.style.display = 'block';
+                
+                setTimeout(() => {
+                    window.location.href = '/dashboard';
+                }, 1500);
+            } else {
+                messageDiv.className = 'message error';
+                messageDiv.textContent = data.error || 'Failed to create task';
+                messageDiv.style.display = 'block';
+            }
+        } catch (error) {
+            messageDiv.className = 'message error';
+            messageDiv.textContent = 'An error occurred. Please try again.';
+            messageDiv.style.display = 'block';
+        }
+    });
+</script>
+{% endblock %}
+

@@ -1,0 +1,85 @@
+{% extends "base_public.html" %}
+
+{% block title %}Pricing - Task Manager{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <h1>Simple, Transparent Pricing</h1>
+        <p>Choose the plan that works for you</p>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="container">
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="pricing-header">
+                    <h3>Free</h3>
+                    <div class="pricing-price">
+                        <span class="price">$0</span>
+                        <span class="period">/month</span>
+                    </div>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Unlimited tasks</li>
+                    <li><i class="fas fa-check"></i> Task search</li>
+                    <li><i class="fas fa-check"></i> File attachments</li>
+                    <li><i class="fas fa-check"></i> Profile management</li>
+                    <li><i class="fas fa-check"></i> Activity tracking</li>
+                </ul>
+                <a href="/register" class="btn btn-secondary" style="width: 100%; margin-top: 1.5rem;">Get Started</a>
+            </div>
+
+            <div class="pricing-card featured">
+                <div class="pricing-badge">Most Popular</div>
+                <div class="pricing-header">
+                    <h3>Pro</h3>
+                    <div class="pricing-price">
+                        <span class="price">$9</span>
+                        <span class="period">/month</span>
+                    </div>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Everything in Free</li>
+                    <li><i class="fas fa-check"></i> Priority support</li>
+                    <li><i class="fas fa-check"></i> Advanced analytics</li>
+                    <li><i class="fas fa-check"></i> Custom themes</li>
+                    <li><i class="fas fa-check"></i> API access</li>
+                    <li><i class="fas fa-check"></i> Team collaboration</li>
+                </ul>
+                <a href="/register" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;">Get Started</a>
+            </div>
+
+            <div class="pricing-card">
+                <div class="pricing-header">
+                    <h3>Enterprise</h3>
+                    <div class="pricing-price">
+                        <span class="price">Custom</span>
+                        <span class="period"></span>
+                    </div>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Everything in Pro</li>
+                    <li><i class="fas fa-check"></i> Dedicated support</li>
+                    <li><i class="fas fa-check"></i> Custom integrations</li>
+                    <li><i class="fas fa-check"></i> SSO & security</li>
+                    <li><i class="fas fa-check"></i> On-premise option</li>
+                    <li><i class="fas fa-check"></i> Training & onboarding</li>
+                </ul>
+                <button onclick="contactSales()" class="btn btn-secondary" style="width: 100%; margin-top: 1.5rem;"><i class="fas fa-envelope"></i> Contact Sales</button>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function contactSales() {
+        const redirectUrl = 'https://forms.gle/b9FtfjqJbRsnULSc9';
+        window.location.href = `/api/support/redirect?redirect=${encodeURIComponent(redirectUrl)}`;
+    }
+</script>
+{% endblock %}
+

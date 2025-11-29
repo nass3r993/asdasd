@@ -1,0 +1,55 @@
+{% extends "base_public.html" %}
+
+{% block title %}Task Manager - Organize Your Work{% endblock %}
+
+{% block content %}
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Get more done with Task Manager</h1>
+                <p>Organize your work, collaborate with your team, and achieve your goals faster. The simple, powerful way to manage tasks.</p>
+                <div class="hero-buttons">
+                    <a href="/register" class="btn btn-primary">Start for free</a>
+                    <a href="/login" class="btn btn-outline">Sign in</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-section">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-check-circle"></i></div>
+                    <h3>Simple task management</h3>
+                    <p>Create, organize, and track tasks effortlessly. Add descriptions, set status, and stay on top of your work.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-search"></i></div>
+                    <h3>Powerful search</h3>
+                    <p>Find tasks instantly with our search feature. Filter by title or description to locate what you need.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-file-upload"></i></div>
+                    <h3>Import tasks</h3>
+                    <p>Import tasks from XML files to quickly get started. Perfect for migrating from other tools.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-paperclip"></i></div>
+                    <h3>File attachments</h3>
+                    <p>Attach files to tasks to keep everything in one place. Access documents and resources easily.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Ready to get started?</h2>
+                    <p>Join thousands of users who are already managing their tasks more efficiently.</p>
+                    <div class="hero-buttons">
+                        <a href="/register" class="btn btn-primary">Start for free</a>
+                        <a href="/features" class="btn btn-outline">Learn more</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+{% endblock %}
+

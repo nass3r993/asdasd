@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Import Tasks - Task Manager{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1><i class="fas fa-file-import"></i> Import Tasks</h1>
+    </div>
+    
+    <div class="import-card card">
+        <h2>Import Tasks from XML</h2>
+        <p>Upload an XML file to import tasks into your account. The file should follow the format shown below.</p>
+        
+        <form id="importForm" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="xmlFile">Select XML File</label>
+                <input type="file" id="xmlFile" name="file" accept=".xml" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Import Tasks</button>
+        </form>
+        
+        <div id="importResult" class="import-result" style="display: none;"></div>
+    </div>
+    
+    <div class="import-example card">
+        <h3><i class="fas fa-file-code"></i> XML Format Example</h3>
+        <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;data&gt;
+    &lt;task&gt;
+        &lt;title&gt;Sample Task&lt;/title&gt;
+        &lt;description&gt;Task description&lt;/description&gt;
+    &lt;/task&gt;
+&lt;/data&gt;</code></pre>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function getAuthToken() {
+        return localStorage.getItem('token') || '';
+    }
+    
+    function showFlashMessage(message, category) {
+        const flashContainer = document.querySelector('.flash-messages') || createFlashContainer();
+        const flashMessage = document.createElement('div');
+        flashMessage.className = `flash-message flash-${category}`;
+        flashMessage.innerHTML = `
+            <span>${escapeHtml(message)}</span>
+            <button class="flash-close" onclick="this.parentElement.remove()">&times;</button>
+        `;
+        flashContainer.appendChild(flashMessage);
+        
+        
+        setTimeout(() => {
+            if (flashMessage.parentElement) {
+                flashMessage.remove();
+            }
+        }, 5000);
+    }
+    
+    function createFlashContainer() {
+        const container = document.createElement('div');
+        container.className = 'flash-messages';
+        const mainContent = document.querySelector('.main-content');
+        if (mainContent) {
+            mainContent.insertBefore(container, mainContent.firstChild);
+        }
+        return container;
+    }
+    
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+    
+    document.getElementById('importForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const fileInput = document.getElementById('xmlFile');
+        const file = fileInput.files[0];
+        
+        if (!file) {
+            showFlashMessage('Please select a file', 'error');
+            return;
+        }
+        
+        const formData = new FormData();
+        formData.append('file', file);
+        
+        try {
+            const response = await fetch('/api/import/xml', {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${getAuthToken()}`
+                },
+                body: formData
+            });
+            
+            const data = await response.json();
+            const resultDiv = document.getElementById('importResult');
+            
+            if (data.success) {
+                resultDiv.innerHTML = `<div class="success-message">Successfully imported ${data.count} task(s)</div>`;
+                resultDiv.style.display = 'block';
+                fileInput.value = '';
+            } else {
+                resultDiv.innerHTML = `<div class="error-message">Error: ${data.error}</div>`;
+                resultDiv.style.display = 'block';
+            }
+        } catch (error) {
+            const resultDiv = document.getElementById('importResult');
+            resultDiv.innerHTML = `<div class="error-message">An error occurred: ${error.message}</div>`;
+            resultDiv.style.display = 'block';
+        }
+    });
+</script>
+{% endblock %}
+

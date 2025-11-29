@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Login History - Task Manager{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1><i class="fas fa-history"></i> Login History</h1>
+    </div>
+    
+    <div class="history-table-container card">
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>Login Time</th>
+                    <th>IP Address</th>
+                    <th>User Agent</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in history %}
+                <tr>
+                    <td>{{ entry.login_time }}</td>
+                    <td>{{ entry.ip_address }}</td>
+                    <td>{{ entry.user_agent|safe }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
